@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shadowaudit-showcase"
+version = "0.1.0"
+description = "Realistic fintech-agent showcase exercising every ShadowAudit feature end-to-end."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ShadowAudit Showcase" }]
+
+dependencies = [
+    "shadowaudit>=0.5.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.1"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.3",
+]
+
+[project.scripts]
+showcase = "shadowaudit_showcase.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shadowaudit_showcase"]
